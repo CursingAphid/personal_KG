@@ -125,13 +125,21 @@ class FunctionCallingLLM:
                     - Video games played: ex:me ex:played ?game
                     - Country locations: ?country ex:locatedIn ?continent
 
+                    CRITICAL SPARQL RULES:
+                    - All entities are URIs (ex:Brazil, ex:Spain, ex:Zelda) NOT strings
+                    - Use direct URI matching: ex:me ex:visited ex:Brazil
+                    - For yes/no questions, use ASK queries: ASK WHERE { ex:me ex:visited ex:Brazil }
+                    - For filtering, compare URIs to URIs: FILTER (?country = ex:Brazil)
+                    - NEVER use string literals like "Brazil" for entity matching
+                    - Use rdfs:label for string-based filtering: FILTER (?label = "Brazil")
+
                     DO NOT use external data sources or Wikidata. Only query the data that exists in this knowledge graph.
 
                     Always use the query_knowledge_graph function to get data. Always include the PREFIX in your SPARQL queries."""},
                     {"role": "user", "content": question}
                 ],
                 functions=functions,
-                function_call="auto"
+                function_call={"name": "query_knowledge_graph"}
             )
             
             message = response.choices[0].message
@@ -166,7 +174,8 @@ class FunctionCallingLLM:
                         error_response = f"❌ SPARQL Query Failed:\n\n**Error Details:**\n```\n{result.error}\n```\n\n**Generated Query:**\n```sparql\n{sparql_query}\n```"
                         return {"response": error_response, "sparql_query": sparql_query}
             
-            return {"response": message.content, "sparql_query": "No SPARQL query generated"}
+            # LLM didn't call function - this should not happen with forced function calling
+            return {"response": "I need to query your knowledge graph to answer that question. Please try again.", "sparql_query": "No query generated"}
             
         except Exception as e:
             error_response = f"❌ OpenAI Error:\n\n**Error Details:**\n```\n{str(e)}\n```\n\n**Troubleshooting:**\n- Check your OpenAI API key\n- Verify API key has sufficient credits\n- Check OpenAI service status"
