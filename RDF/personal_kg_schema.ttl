@@ -1,0 +1,25 @@
+@prefix ex: <http://example.org/mygraph#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:Person a rdfs:Class .
+ex:Country a rdfs:Class .
+ex:City a rdfs:Class .
+ex:VideoGame a rdfs:Class .
+ex:Continent a rdfs:Class .
+
+ex:visited a rdf:Property ;
+  rdfs:domain ex:Person ;
+  rdfs:range ex:Country .
+
+ex:visitedCity a rdf:Property ;
+  rdfs:domain ex:Person ;
+  rdfs:range ex:City .
+
+ex:played a rdf:Property ;
+  rdfs:domain ex:Person ;
+  rdfs:range ex:VideoGame .
+
+ex:locatedIn a rdf:Property ;
+  rdfs:domain ex:Country ;
+  rdfs:range ex:Continent .

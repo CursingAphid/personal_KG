@@ -1,0 +1,106 @@
+@prefix ex: <http://example.org/mygraph#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Sample instances
+ex:me a ex:Person ;
+  rdfs:label "Milan" .
+
+# Continents
+ex:Europe a ex:Continent ;
+  rdfs:label "Europe" .
+
+ex:SouthAmerica a ex:Continent ;
+  rdfs:label "South America" .
+
+ex:Asia a ex:Continent ;
+  rdfs:label "Asia" .
+
+# Countries with continent information
+ex:Spain a ex:Country ;
+  rdfs:label "Spain" ;
+  ex:locatedIn ex:Europe .
+
+ex:Belgium a ex:Country ;
+  rdfs:label "Belgium" ;
+  ex:locatedIn ex:Europe .
+
+ex:Netherlands a ex:Country ;
+  rdfs:label "Netherlands" ;
+  ex:locatedIn ex:Europe .
+
+ex:Brazil a ex:Country ;
+  rdfs:label "Brazil" ;
+  ex:locatedIn ex:SouthAmerica .
+
+ex:Germany a ex:Country ;
+  rdfs:label "Germany" ;
+  ex:locatedIn ex:Europe .
+
+ex:Austria a ex:Country ;
+  rdfs:label "Austria" ;
+  ex:locatedIn ex:Europe .
+
+ex:Switzerland a ex:Country ;
+  rdfs:label "Switzerland" ;
+  ex:locatedIn ex:Europe .
+
+ex:England a ex:Country ;
+  rdfs:label "England" ;
+  ex:locatedIn ex:Europe .
+
+ex:Croatia a ex:Country ;
+  rdfs:label "Croatia" ;
+  ex:locatedIn ex:Europe .
+
+ex:Italy a ex:Country ;
+  rdfs:label "Italy" ;
+  ex:locatedIn ex:Europe .
+
+ex:Greece a ex:Country ;
+  rdfs:label "Greece" ;
+  ex:locatedIn ex:Europe .
+
+ex:Turkey a ex:Country ;
+  rdfs:label "Turkey" ;
+  ex:locatedIn ex:Asia .
+
+ex:Luxembourg a ex:Country ;
+  rdfs:label "Luxembourg" ;
+  ex:locatedIn ex:Europe .
+
+ex:Monaco a ex:Country ;
+  rdfs:label "Monaco" ;
+  ex:locatedIn ex:Europe .
+
+ex:CzechRepublic a ex:Country ;
+  rdfs:label "Czech Republic" ;
+  ex:locatedIn ex:Europe .
+
+# Video Games
+ex:Zelda a ex:VideoGame ;
+  rdfs:label "The Legend of Zelda" .
+
+ex:Mario a ex:VideoGame ;
+  rdfs:label "Super Mario Bros" .
+
+# Relationships - Countries visited
+ex:me ex:visited ex:Spain .
+ex:me ex:visited ex:Belgium .
+ex:me ex:visited ex:Netherlands .
+ex:me ex:visited ex:Brazil .
+ex:me ex:visited ex:Germany .
+ex:me ex:visited ex:Austria .
+ex:me ex:visited ex:Switzerland .
+ex:me ex:visited ex:England .
+ex:me ex:visited ex:Croatia .
+ex:me ex:visited ex:Italy .
+ex:me ex:visited ex:Greece .
+ex:me ex:visited ex:Turkey .
+ex:me ex:visited ex:Luxembourg .
+ex:me ex:visited ex:Monaco .
+ex:me ex:visited ex:CzechRepublic .
+
+# Video games played
+ex:me ex:played ex:Zelda .
+ex:me ex:played ex:Mario .
